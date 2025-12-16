@@ -10,4 +10,16 @@ export default defineConfig({
             "@": path.resolve(__dirname, "./src"),
         },
     },
+    build: {
+        chunkSizeWarningLimit: 1000, // Increased limit slightly
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    vendor: ['react', 'react-dom', 'react-router-dom'],
+                    charts: ['recharts'],
+                    ui: ['lucide-react', 'clsx', 'tailwind-merge'],
+                },
+            },
+        },
+    },
 })
